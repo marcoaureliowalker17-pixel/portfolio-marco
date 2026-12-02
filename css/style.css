@@ -47,3 +47,8 @@
 @media(max-width:820px){.credentials-grid{grid-template-columns:1fr;max-width:650px}.certification-count{margin-left:0}.credential-media{min-height:184px}.credential-content{padding:24px}}
 @media(max-width:580px){.certifications{padding:43px 0 50px}.certification-heading{margin-bottom:25px}.certification-heading h2{font-size:34px}.certification-heading p{font-size:13px}.credential-media{min-height:162px;padding:17px}.credential-media-symbol{height:78px}.credential-media-symbol svg{width:66px;height:66px}.credential-course-title{font-size:20px}.credential-content{padding:20px}.credential-facts{gap:12px}}
 @media(prefers-reduced-motion:reduce){.credential-card,.credential-action{transition:none}.credential-card:hover{transform:none}}
+
+/* Terceiro certificado: masterclass sobre narrativa sonora */
+.credential-media--audio{background:radial-gradient(circle at 48% 43%,#6a2b4c 0%,#341b31 44%,#130f1d 100%)}
+.credential-media--audio .credential-media-symbol svg{color:#ffd5e6}
+@media(min-width:1100px){.credentials-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.credentials-grid .credential-content{padding:22px}.credentials-grid .credential-course-title{font-size:clamp(19px,1.6vw,23px)}.credentials-grid .credential-media{min-height:184px}}
