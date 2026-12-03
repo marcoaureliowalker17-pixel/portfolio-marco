@@ -95,3 +95,30 @@
 .player-container.local .video-download-progress progress{display:block;width:100%;height:7px;accent-color:#f32643}
 .player-container.local .video-retry{margin:0 0 15px;padding:10px 16px;border:1px solid #904455;border-radius:8px;color:#fff;background:#6c2839;font-weight:700}
 .player-container.local .video-retry:hover{background:#893a50}
+
+/* Galeria por proporção: somente Revenda e Pulvipar são 9:16 */
+.ratio-group{margin:14px 0 36px}
+.ratio-group[hidden],.video-card[hidden]{display:none!important}
+.ratio-heading{display:flex;align-items:center;gap:14px;margin:0 0 18px;min-width:0}
+.ratio-heading h3{border-left:4px solid var(--red);padding-left:14px;font-size:21px;letter-spacing:-.03em;margin:0;white-space:nowrap;color:#f4f4f4}
+.ratio-heading p{flex:1;display:flex;align-items:center;gap:16px;color:#999;font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:0;min-width:0}
+.ratio-heading p::after{content:"";height:1px;background:#3c3c3c;flex:1}
+.video-grid--vertical{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:20px}
+.video-grid--vertical .video-card{display:grid;grid-template-columns:minmax(145px,40%) minmax(0,1fr);gap:14px;align-items:start;padding:12px;border:1px solid #3a3034;border-radius:14px;background:#181818;min-width:0}
+.video-grid--vertical .thumb-link{aspect-ratio:9/16!important;width:100%;max-width:270px;border-radius:10px}
+.video-grid--vertical .thumb-link img{object-fit:cover;object-position:80% 50%}
+.video-grid--vertical .video-card[data-ratio="9:16"] .thumb-category{font-size:9px;letter-spacing:.035em;top:8px;left:8px;padding:6px}
+.video-grid--vertical .thumb-signature{font-size:8px;letter-spacing:.07em;max-width:calc(100% - 50px)}
+.video-grid--vertical .duration{font-size:10px;right:7px;bottom:7px;padding:3px 5px}
+.video-grid--vertical .card-details{padding-top:8px;min-height:0;gap:9px}
+.video-grid--vertical .card-avatar{width:32px;height:32px}
+.video-grid--vertical .card-title{font-size:15px;margin-bottom:10px}
+.video-grid--vertical .card-copy p{margin:6px 0;font-size:12px}
+.video-grid--horizontal .thumb-link{aspect-ratio:16/9!important}
+.thumb-portrait-caption{position:absolute;z-index:4;left:10px;right:8px;bottom:52px;font-size:clamp(15px,2vw,24px);line-height:1.05;font-weight:900;text-shadow:0 2px 12px #000;letter-spacing:-.02em}
+.thumb-portrait-caption strong{color:#ff4f69}
+.post-date{color:#b2b2b2!important;display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:9px!important;font-size:12px!important}
+.post-date span{color:#f65b73}
+@media(max-width:1200px){.video-grid--vertical{grid-template-columns:1fr}.video-grid--vertical .video-card{grid-template-columns:minmax(145px,215px) minmax(0,1fr);max-width:760px}}
+@media(max-width:760px){.video-grid--horizontal{grid-template-columns:repeat(2,minmax(0,1fr))}.ratio-heading{flex-wrap:wrap;gap:6px 10px}.ratio-heading p{flex-basis:100%;padding-left:19px}}
+@media(max-width:540px){.video-grid--vertical .video-card{grid-template-columns:minmax(108px,35%) minmax(0,1fr);gap:11px;padding:9px}.video-grid--vertical .card-avatar{display:none}.video-grid--vertical .card-title{font-size:13px}.video-grid--horizontal{grid-template-columns:1fr}.ratio-heading h3{font-size:19px}.video-grid--vertical .video-card .card-details{padding-top:2px}.video-grid--vertical .thumb-signature{font-size:7px}.video-grid--vertical .thumb-portrait-caption{font-size:14px}}
