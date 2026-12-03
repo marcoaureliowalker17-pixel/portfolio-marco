@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Review de Evento — Pulvipar PY — Novembro 2026</title><desc id="desc">Capa vermelha e preta para vídeo empresarial com grafismos inspirados em luzes de evento.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101416"/><stop offset=".56" stop-color="#121012"/><stop offset="1" stop-color="#3e131e"/></linearGradient>
+<linearGradient id="shine" x1="0" x2="1"><stop stop-color="#f32643"/><stop offset=".55" stop-color="#fc5d70"/><stop offset="1" stop-color="#9c1834"/></linearGradient>
+<linearGradient id="bottom" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".9"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="50"/></filter>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<ellipse cx="1000" cy="320" rx="280" ry="230" fill="#ce2546" opacity=".23" filter="url(#glow)"/>
+<path d="M0 535 1280 180V350L0 705Z" fill="#e53650" opacity=".14"/>
+<path d="M0 597 1280 230" fill="none" stroke="#d5354f" stroke-width="4" opacity=".55"/>
+<path d="M850 0 1200 720M985 0 1280 606M1055 0 1280 414" stroke="#fff" stroke-opacity=".06" stroke-width="2"/>
+<g opacity=".55"><rect x="875" y="325" width="330" height="175" rx="8" stroke="#ff7388" stroke-opacity=".36" fill="#120a10"/><rect x="900" y="349" width="280" height="130" fill="#4c192a"/><path d="M900 390h280M900 434h280M970 349v130M1090 349v130" stroke="#ff7388" stroke-opacity=".2" stroke-width="2"/><path d="M835 520l-60 110h520l-60-110Z" fill="#070608"/></g>
+<rect x="59" y="58" width="8" height="42" rx="4" fill="#ef3652"/><text x="88" y="91" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="29" letter-spacing="6" fill="#f4e9ec">PORTFÓLIO / AUDIOVISUAL</text>
+<text x="59" y="253" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="43" letter-spacing="3" fill="#f37b8e">REVIEW DE EVENTO</text>
+<text x="56" y="374" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="118" letter-spacing="-4" fill="#fff">PULVIPAR</text>
+<text x="59" y="464" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="100" letter-spacing="-2" fill="url(#shine)">PY</text>
+<rect y="570" width="1280" height="150" fill="url(#bottom)"/>
+<rect x="59" y="592" width="225" height="4" rx="2" fill="#f32643"/>
+<text x="59" y="648" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="35" letter-spacing="3" fill="#f4e9ec">NOVEMBRO 2026</text>
+<g transform="translate(1130 610)"><rect x="0" y="0" width="77" height="53" rx="15" fill="#f32643"/><path d="m31 14 26 13-26 13Z" fill="#fff"/></g>
+</svg>
