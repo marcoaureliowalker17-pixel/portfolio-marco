@@ -63,3 +63,17 @@
 .player-container.local.portrait video{width:min(100%,430px);height:auto;max-height:min(79vh,760px);aspect-ratio:9/16;object-fit:contain;background:#000}
 .player-container.local.portrait .player-fallback{width:100%;text-align:center}
 @media(max-width:580px){.player-container.local.portrait video{max-height:75vh}}
+
+/* MINIATURAS 2026 — identidade visual unificada */
+.video-grid .thumb-link{border-radius:13px;border:1px solid #3a3034;background:#19191b;isolation:isolate;aspect-ratio:16/9;box-shadow:0 9px 25px #0004}
+.video-grid .thumb-link img{width:100%;height:100%;object-fit:cover;object-position:center}
+.video-grid .thumb-link::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,#03030392 0%,transparent 36%,transparent 52%,#030303be 100%)}
+.video-grid .thumb-link::after{content:"";position:absolute;z-index:2;left:0;bottom:0;width:100%;height:3px;background:linear-gradient(90deg,#f32643 0%,#b82a47 45%,transparent 100%);pointer-events:none}
+.video-grid .thumb-category{position:absolute;z-index:4;top:12px;left:12px;display:inline-flex;align-items:center;gap:8px;padding:7px 10px;background:#121114d9;backdrop-filter:blur(6px);border:1px solid #ffffff39;border-radius:6px;color:#fff;font-size:10px;line-height:1;letter-spacing:.11em;font-weight:850}
+.video-grid .thumb-category::before{content:"";display:block;width:6px;height:6px;background:#f32643;border-radius:2px}
+.video-grid .thumb-signature{position:absolute;bottom:13px;left:12px;z-index:4;font-size:9px;line-height:1.2;font-weight:850;letter-spacing:.16em;color:#e6dedf;text-shadow:0 1px 4px #000}
+.video-grid .duration,.video-grid .soon-tag{z-index:5;right:12px;bottom:11px;padding:5px 7px;background:#111d;border:1px solid #ffffff38;border-radius:5px;font-size:11px}
+.video-grid .hover-play{z-index:5}
+.video-grid .thumb-link:hover{border-color:#ab5262}
+.video-grid .coming-card .thumb-link img{filter:grayscale(.65) brightness(.7)}
+@media(max-width:600px){.video-grid .thumb-category{top:9px;left:9px;font-size:9px}.video-grid .thumb-signature{bottom:11px;left:9px}.video-grid .duration,.video-grid .soon-tag{right:9px;bottom:9px}}
