@@ -57,3 +57,9 @@
 .certification-jump{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:10px 15px;border:1px solid #6f3948;border-radius:999px;color:#ffe9ee;background:#301a23;font-size:12px;font-weight:750;text-decoration:none;transition:background .2s,border-color .2s}
 .certification-jump:hover{background:#65283a;border-color:#b54a64;color:#fff}
 #certificado-audio{scroll-margin-top:90px}
+
+/* Player vertical para review de evento / vídeos 9:16 */
+.player-container.local.portrait{display:flex;flex-direction:column;align-items:center;background:#090909}
+.player-container.local.portrait video{width:min(100%,430px);height:auto;max-height:min(79vh,760px);aspect-ratio:9/16;object-fit:contain;background:#000}
+.player-container.local.portrait .player-fallback{width:100%;text-align:center}
+@media(max-width:580px){.player-container.local.portrait video{max-height:75vh}}
