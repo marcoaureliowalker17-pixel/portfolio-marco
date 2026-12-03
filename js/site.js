@@ -8,7 +8,7 @@ const CONFIG = {
 
 const PROJECTS = {
   revenda: {
-    title: 'Revenda de Crédito',
+    title: 'Revenda de Crédito | Vídeo Comercial',
     facts: [['Categoria','Comercial'], ['Publicação','15/10/2026'], ['Formato','9:16 (vertical)'], ['Duração','3:25'], ['Resolução','1080 × 1920'], ['Quadros','60 fps']],
     description: 'Edição comercial para redes sociais, com legendas e destaques visuais que ajudam a comunicar a mensagem de forma direta.',
     tags: ['Comercial', 'Redes sociais', 'Legendas', 'Formato vertical'],
@@ -16,7 +16,7 @@ const PROJECTS = {
     player: 'instagram'
   },
   gameplay: {
-    title: 'Aquele Trio Criminoso! ft. Piople e Cafeína',
+    title: 'Aquele Trio Criminoso! | Gameplay',
     facts: [['Categoria','Gameplay'], ['Publicação','30/08/2019'], ['Formato','16:9 (horizontal)'], ['Duração','8:07'], ['Resolução','1280 × 720']],
     description: 'Edição de gameplay de League of Legends com Piople e Cafeína, produzida para o canal próprio e focada nos momentos da partida.',
     tags: ['Gameplay', 'League of Legends', 'YouTube', 'Canal próprio'],
@@ -25,7 +25,7 @@ const PROJECTS = {
     player: 'local'
   },
   pulvipar: {
-    title: 'Review de Evento — Pulvipar PY',
+    title: 'Pulvipar PY | Review de Evento',
     facts: [['Categoria','Evento'], ['Referência','Novembro de 2026 (evento)'], ['Formato','9:16 (vertical)'], ['Duração','1:18'], ['Resolução','720 × 1280']],
     description: 'Edição de review em vídeo do evento Pulvipar PY, realizado no Paraguai em novembro de 2026, com apresentação visual para redes sociais.',
     tags: ['Evento', 'Review', 'Paraguai', 'Redes sociais', 'Formato vertical'],
@@ -39,7 +39,7 @@ const PROJECTS = {
     downloadName: 'REVIEW DE EVENTO - PULVIPAR PY - NOVEMBRO 2026.mp4'
   },
   youtube: {
-    title: 'Costura do Macaquinho Unissex',
+    title: 'Costura do Macaquinho Unissex | Tutorial',
     facts: [['Categoria','Tutorial'], ['Publicação','11/10/2024'], ['Formato','16:9 (horizontal)'], ['Plataforma','YouTube']],
     description: 'Edição de tutorial de costura do macaquinho unissex, apresentado em uma aula especial do Dia das Crianças para o YouTube.',
     tags: ['Tutorial', 'Costura', 'YouTube', 'Dia das Crianças'],
