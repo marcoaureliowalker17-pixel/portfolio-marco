@@ -29,10 +29,11 @@ const PROJECTS = {
     meta: 'Review de evento • Novembro 2026 • 1min18s • 720 × 1280 (9:16)',
     description: 'Vídeo vertical de review do evento Pulvipar PY realizado em novembro de 2026, com edição voltada para a apresentação audiovisual do evento e publicação em redes sociais.',
     tags: ['Evento', 'Vídeo empresarial', 'Review', 'Redes sociais', 'Paraguai'],
-    link: 'videos/review-pulvipar-py-novembro-2026.mp4',
+    link: '', // O arquivo é reconstruído a partir das 17 partes publicadas.
     poster: 'assets/pulvipar-py-review.svg',
     player: 'chunked',
     parts: 17,
+    expectedBytes: 19507873,
     partsBase: 'videos/pulvipar-parts/part-',
     aspect: 'portrait',
     downloadName: 'REVIEW DE EVENTO - PULVIPAR PY - NOVEMBRO 2026.mp4'
@@ -94,7 +95,8 @@ function initWatch(){
   if(!item){document.getElementById('watch-title').textContent='Projeto não encontrado';document.getElementById('player-container').textContent='Volte ao canal para escolher um trabalho.';return;}
   document.title=item.title+' — Marco de Pantufas';document.getElementById('watch-title').textContent=item.title;document.getElementById('watch-meta').textContent=item.meta;
   document.getElementById('watch-description-text').textContent=item.description;
-  const link=document.getElementById('external-video');link.href=item.link;
+  const link=document.getElementById('external-video');
+  if(item.link)link.href=item.link;else link.removeAttribute('href');
   const tags=document.getElementById('watch-tags');item.tags.forEach(t=>{const el=document.createElement('span');el.textContent=t;tags.appendChild(el)});
   const area=document.getElementById('player-container');area.textContent='';
   if(item.player==='local'||item.player==='chunked'){
@@ -111,36 +113,99 @@ function initWatch(){
     area.appendChild(note);
 
     if(item.player==='chunked'){
-      // O arquivo MP4 é mantido sem recompressão em pequenas partes no próprio GitHub Pages.
-      // O navegador reúne os bytes na ordem original e cria uma URL temporária reproduzível.
+      // Os 17 pedaços originais estão hospedados no GitHub Pages.
+      // Reconstrói o MP4 em memória preservando bytes, áudio e qualidade.
       link.hidden=true;
-      note.textContent='Preparando o vídeo original… 0%';
+      player.controls=false; // Evita botão de play vazio antes de ter dados
+      player.setAttribute('aria-busy','true');
+      note.setAttribute('role','status');
+      note.setAttribute('aria-live','polite');
+      const progressWrap=document.createElement('div');
+      progressWrap.className='video-download-progress';
+      const progress=document.createElement('progress');
+      progress.max=item.parts;progress.value=0;
+      progress.setAttribute('aria-label','Progresso de carregamento do vídeo');
+      progressWrap.appendChild(progress);
+      area.insertBefore(progressWrap,note);
       let fileUrl=null;
-      async function prepareOriginal(){
-        const parts=Array(item.parts);
-        let completed=0, next=0;
-        const workers=Array.from({length:Math.min(4,item.parts)},async()=>{
-          while(next<item.parts){
-            const i=next++;
-            const filename=item.partsBase+String(i).padStart(2,'0')+'.bin';
-            const response=await fetch(filename,{cache:'force-cache'});
-            if(!response.ok)throw new Error('Parte '+(i+1)+' indisponível (HTTP '+response.status+')');
-            parts[i]=await response.arrayBuffer();
-            completed++;
-            note.textContent='Carregando vídeo original… '+Math.round(completed/item.parts*100)+'%';
+      let running=false;
+      const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+      async function getPart(filename,index){
+        let lastError;
+        for(let attempt=1;attempt<=3;attempt++){
+          try{
+            const response=await fetch(filename,{cache:'default'});
+            if(!response.ok)throw new Error('HTTP '+response.status);
+            const data=await response.arrayBuffer();
+            if(data.byteLength===0)throw new Error('arquivo vazio');
+            return data;
+          }catch(err){
+            lastError=err;
+            if(attempt<3)await pause(350*attempt);
           }
-        });
-        await Promise.all(workers);
-        fileUrl=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
-        player.src=fileUrl;player.load();
-        link.href=fileUrl;link.hidden=false;
-        note.textContent='Vídeo completo carregado, sem perda de qualidade. Pressione Play para assistir.';
-        window.addEventListener('pagehide',()=>{if(fileUrl)URL.revokeObjectURL(fileUrl)},{once:true});
+        }
+        throw new Error('Falha ao obter a parte '+(index+1)+' de '+item.parts+': '+lastError.message);
       }
-      prepareOriginal().catch(err=>{
-        note.textContent='Não foi possível carregar o vídeo: '+err.message+'. Atualize a página para tentar novamente.';
-        link.hidden=true;
+      async function prepareOriginal(){
+        if(running)return;
+        running=true;
+        progressWrap.hidden=false;
+        progress.value=0;
+        player.removeAttribute('src');
+        player.controls=false;
+        player.setAttribute('aria-busy','true');
+        if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=null;}
+        const retry=area.querySelector('.video-retry');
+        if(retry)retry.remove();
+        note.textContent='Preparando vídeo original… 0%';
+        try{
+          const parts=Array(item.parts);
+          let completed=0, next=0;
+          await Promise.all(Array.from({length:Math.min(4,item.parts)},async()=>{
+            while(next<item.parts){
+              const i=next++;
+              const filename=item.partsBase+String(i).padStart(2,'0')+'.bin';
+              parts[i]=await getPart(filename,i);
+              completed++;
+              progress.value=completed;
+              note.textContent='Carregando vídeo original… '+Math.round(completed/item.parts*100)+'% ('+completed+'/'+item.parts+' partes)';
+            }
+          }));
+          const total=parts.reduce((sum,part)=>sum+part.byteLength,0);
+          if(item.expectedBytes&&total!==item.expectedBytes){
+            throw new Error('O vídeo está incompleto ('+total+' de '+item.expectedBytes+' bytes).');
+          }
+          fileUrl=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+          player.src=fileUrl;
+          player.load();
+          player.controls=true;
+          player.removeAttribute('aria-busy');
+          link.href=fileUrl;
+          link.hidden=false;
+          link.textContent='Baixar vídeo em MP4 ↓';
+          progressWrap.hidden=true;
+          note.textContent='Vídeo carregado. Pressione Play para assistir ou baixe o MP4.';
+        }catch(err){
+          progressWrap.hidden=true;
+          link.hidden=true;
+          player.removeAttribute('src');
+          note.textContent='Falha ao carregar o vídeo: '+err.message;
+          const retryButton=document.createElement('button');
+          retryButton.type='button';
+          retryButton.className='video-retry';
+          retryButton.textContent='Tentar carregar novamente';
+          retryButton.addEventListener('click',prepareOriginal);
+          area.appendChild(retryButton);
+        }finally{
+          running=false;
+        }
+      }
+      player.addEventListener('error',()=>{
+        if(!player.src)return;
+        note.textContent='Seu navegador não conseguiu reproduzir este MP4. Use o botão de download para abrir em outro player.';
       });
+      window.addEventListener('pagehide',()=>{if(fileUrl)URL.revokeObjectURL(fileUrl)},{once:true});
+      prepareOriginal();
     }else{
       const source=document.createElement('source');
       source.src=item.link;source.type='video/mp4';player.appendChild(source);
