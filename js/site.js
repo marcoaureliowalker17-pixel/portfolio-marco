@@ -31,7 +31,9 @@ const PROJECTS = {
     tags: ['Evento', 'Vídeo empresarial', 'Review', 'Redes sociais', 'Paraguai'],
     link: 'videos/review-pulvipar-py-novembro-2026.mp4',
     poster: 'assets/pulvipar-py-review.svg',
-    player: 'local',
+    player: 'chunked',
+    parts: 17,
+    partsBase: 'videos/pulvipar-parts/part-',
     aspect: 'portrait',
     downloadName: 'REVIEW DE EVENTO - PULVIPAR PY - NOVEMBRO 2026.mp4'
   },
@@ -95,23 +97,59 @@ function initWatch(){
   const link=document.getElementById('external-video');link.href=item.link;
   const tags=document.getElementById('watch-tags');item.tags.forEach(t=>{const el=document.createElement('span');el.textContent=t;tags.appendChild(el)});
   const area=document.getElementById('player-container');area.textContent='';
-  if(item.player==='local'){
+  if(item.player==='local'||item.player==='chunked'){
     area.classList.add('local');
     if(item.aspect==='portrait')area.classList.add('portrait');
     const player=document.createElement('video');
     player.controls=true;player.preload='metadata';player.playsInline=true;
     player.poster=item.poster;player.setAttribute('aria-label',item.title);
-    const source=document.createElement('source');source.src=item.link;source.type='video/mp4';
-    player.appendChild(source);area.appendChild(player);
-    link.textContent='Baixar vídeo em MP4 ↓';link.removeAttribute('target');
+    area.appendChild(player);
+    link.textContent='Baixar vídeo em MP4 ↓';
+    link.removeAttribute('target');
     link.setAttribute('download',item.downloadName||'AQUELE TRIO CRIMINOSO - Piople e Cafeína.mp4');
     const note=document.createElement('p');note.className='player-fallback';
-    note.textContent='Reprodução diretamente do arquivo do portfólio. Se preferir, use o botão para baixar o MP4.';
     area.appendChild(note);
-    player.addEventListener('error',()=>{
-      note.textContent='O vídeo ainda não está disponível neste site. A publicação do arquivo está pendente.';
+
+    if(item.player==='chunked'){
+      // O arquivo MP4 é mantido sem recompressão em pequenas partes no próprio GitHub Pages.
+      // O navegador reúne os bytes na ordem original e cria uma URL temporária reproduzível.
       link.hidden=true;
-    });
+      note.textContent='Preparando o vídeo original… 0%';
+      let fileUrl=null;
+      async function prepareOriginal(){
+        const parts=Array(item.parts);
+        let completed=0, next=0;
+        const workers=Array.from({length:Math.min(4,item.parts)},async()=>{
+          while(next<item.parts){
+            const i=next++;
+            const filename=item.partsBase+String(i).padStart(2,'0')+'.bin';
+            const response=await fetch(filename,{cache:'force-cache'});
+            if(!response.ok)throw new Error('Parte '+(i+1)+' indisponível (HTTP '+response.status+')');
+            parts[i]=await response.arrayBuffer();
+            completed++;
+            note.textContent='Carregando vídeo original… '+Math.round(completed/item.parts*100)+'%';
+          }
+        });
+        await Promise.all(workers);
+        fileUrl=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+        player.src=fileUrl;player.load();
+        link.href=fileUrl;link.hidden=false;
+        note.textContent='Vídeo completo carregado, sem perda de qualidade. Pressione Play para assistir.';
+        window.addEventListener('pagehide',()=>{if(fileUrl)URL.revokeObjectURL(fileUrl)},{once:true});
+      }
+      prepareOriginal().catch(err=>{
+        note.textContent='Não foi possível carregar o vídeo: '+err.message+'. Atualize a página para tentar novamente.';
+        link.hidden=true;
+      });
+    }else{
+      const source=document.createElement('source');
+      source.src=item.link;source.type='video/mp4';player.appendChild(source);
+      note.textContent='Reprodução diretamente do arquivo do portfólio. Se preferir, use o botão para baixar o MP4.';
+      player.addEventListener('error',()=>{
+        note.textContent='O vídeo não está disponível neste site.';
+        link.hidden=true;
+      });
+    }
   }else if(item.player==='external'){
     area.classList.add('external');
     const cover=document.createElement('a');
