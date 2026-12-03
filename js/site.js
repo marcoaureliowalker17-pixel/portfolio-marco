@@ -9,16 +9,21 @@ const CONFIG = {
 const PROJECTS = {
   revenda: {
     title: 'Revenda de Crédito | Vídeo Comercial',
-    facts: [['Categoria','Comercial'], ['Publicação','15/10/2026'], ['Formato','9:16 (vertical)'], ['Duração','3:25'], ['Resolução','1080 × 1920'], ['Quadros','60 fps']],
-    description: 'Edição comercial para redes sociais, com legendas e destaques visuais que ajudam a comunicar a mensagem de forma direta.',
+    facts: [["Categoria","Comercial"],["Formato","9:16 (vertical)"],["Publicação","15/10/2026"],["Duração","3:25"],["Resolução","1080 × 1920"],["Edição","Marco de Pantufas"],["Quadros","60 fps"]],
+    description: "Edição de vídeo comercial para redes sociais, em formato vertical, com legendas e destaques visuais para reforçar a mensagem.",
+    summary: "Edição para redes sociais com legendas e destaques visuais.",
+    editor: 'Marco de Pantufas',
     tags: ['Comercial', 'Redes sociais', 'Legendas', 'Formato vertical'],
     link: 'https://www.instagram.com/p/DehSM8RNq4f/',
     player: 'instagram'
   },
   gameplay: {
     title: 'Aquele Trio Criminoso! | Gameplay',
-    facts: [['Categoria','Gameplay'], ['Publicação','30/08/2019'], ['Formato','16:9 (horizontal)'], ['Duração','8:07'], ['Resolução','1280 × 720']],
-    description: 'Edição de gameplay de League of Legends com Piople e Cafeína, produzida para o canal próprio e focada nos momentos da partida.',
+    facts: [["Categoria","Gameplay"],["Formato","16:9 (horizontal)"],["Publicação","30/08/2019"],["Duração","8:07"],["Resolução","1280 × 720"],["Edição","Marco de Pantufas"],["Participação","Piople e Cafeína"]],
+    description: "Edição de gameplay de League of Legends para o canal próprio, com participação de Piople e Cafeína e foco nos momentos da partida.",
+    summary: "Gameplay de League of Legends com Piople e Cafeína.",
+    editor: 'Marco de Pantufas',
+    contributors: ['Piople','Cafeína'],
     tags: ['Gameplay', 'League of Legends', 'YouTube', 'Canal próprio'],
     link: 'videos/aquele-trio-criminoso.mp4',
     poster: 'assets/trio-criminoso.webp',
@@ -26,8 +31,10 @@ const PROJECTS = {
   },
   pulvipar: {
     title: 'Pulvipar PY | Review de Evento',
-    facts: [['Categoria','Evento'], ['Referência','Novembro de 2026 (evento)'], ['Formato','9:16 (vertical)'], ['Duração','1:18'], ['Resolução','720 × 1280']],
-    description: 'Edição de review em vídeo do evento Pulvipar PY, realizado no Paraguai em novembro de 2026, com apresentação visual para redes sociais.',
+    facts: [["Categoria","Evento"],["Formato","9:16 (vertical)"],["Publicação","Não informada"],["Duração","1:18"],["Resolução","720 × 1280"],["Edição","Marco de Pantufas"],["Data do evento","Novembro de 2026"]],
+    description: "Edição de review em vídeo do evento Pulvipar PY, realizado no Paraguai em novembro de 2026, no formato vertical para redes sociais.",
+    summary: "Review em vídeo do evento Pulvipar PY, realizado no Paraguai.",
+    editor: 'Marco de Pantufas',
     tags: ['Evento', 'Review', 'Paraguai', 'Redes sociais', 'Formato vertical'],
     link: '', // O arquivo é reconstruído a partir das 17 partes publicadas.
     poster: 'assets/pulvipar-thumbnail-enviada.webp',
@@ -40,8 +47,10 @@ const PROJECTS = {
   },
   youtube: {
     title: 'Costura do Macaquinho Unissex | Tutorial',
-    facts: [['Categoria','Tutorial'], ['Publicação','11/10/2024'], ['Formato','16:9 (horizontal)'], ['Plataforma','YouTube']],
-    description: 'Edição de tutorial de costura do macaquinho unissex, apresentado em uma aula especial do Dia das Crianças para o YouTube.',
+    facts: [["Categoria","Tutorial"],["Formato","16:9 (horizontal)"],["Publicação","11/10/2024"],["Duração","Não informada"],["Resolução","Não informada"],["Edição","Marco de Pantufas"],["Plataforma","YouTube"]],
+    description: "Edição de tutorial de costura do macaquinho unissex, apresentado em uma aula especial do Dia das Crianças para o YouTube.",
+    summary: "Tutorial de costura em aula especial para o Dia das Crianças.",
+    editor: 'Marco de Pantufas',
     tags: ['Tutorial', 'Costura', 'YouTube', 'Dia das Crianças'],
     link: 'https://www.youtube.com/watch?v=YpMTyFLAQr8',
     poster: 'assets/youtube.webp',
