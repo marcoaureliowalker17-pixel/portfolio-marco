@@ -9,7 +9,7 @@ const CONFIG = {
 const PROJECTS = {
   revenda: {
     title: 'Revenda de Crédito | Edição para redes sociais',
-    meta: 'Vídeo comercial • 3min25s • 1080 × 1920 (9:16) • 60 fps',
+    meta: 'Postado em 15/10/2026 • Vídeo comercial • 3min25s • 1080 × 1920 (9:16) • 60 fps',
     description: 'Trabalho de edição de vídeo vertical para comunicação comercial nas redes sociais. Apresentação direta e legendas com palavras-chave destacadas para facilitar a leitura e reforçar a mensagem.',
     tags: ['Social media', 'Vídeo vertical', 'Legendas', 'Conteúdo comercial'],
     link: 'https://www.instagram.com/p/DehSM8RNq4f/',
@@ -17,7 +17,7 @@ const PROJECTS = {
   },
   gameplay: {
     title: 'AQUELE TRIO CRIMINOSO! ft. Piople e Cafeína | Gameplay',
-    meta: 'Gameplay • League of Legends • 8min07s • 1280 × 720 (16:9)',
+    meta: 'Postado em 30/08/2019 • Gameplay • League of Legends • 8min07s • 1280 × 720 (16:9)',
     description: 'Gameplay de League of Legends para meu próprio canal, com Piople e Cafeína. Um projeto de vídeo de entretenimento com momentos da partida, participação dos amigos e edição voltada ao público gamer.',
     tags: ['Gameplay', 'League of Legends', 'YouTube', 'Canal próprio'],
     link: 'videos/aquele-trio-criminoso.mp4',
@@ -30,7 +30,7 @@ const PROJECTS = {
     description: 'Vídeo vertical de review do evento Pulvipar PY realizado em novembro de 2026, com edição voltada para a apresentação audiovisual do evento e publicação em redes sociais.',
     tags: ['Evento', 'Vídeo empresarial', 'Review', 'Redes sociais', 'Paraguai'],
     link: '', // O arquivo é reconstruído a partir das 17 partes publicadas.
-    poster: 'assets/pulvipar-frame-thumb.webp',
+    poster: 'assets/pulvipar-frame-selected.jpg',
     player: 'chunked',
     parts: 17,
     expectedBytes: 19507873,
@@ -39,9 +39,9 @@ const PROJECTS = {
     downloadName: 'REVIEW DE EVENTO - PULVIPAR PY - NOVEMBRO 2026.mp4'
   },
   youtube: {
-    title: 'Projeto para YouTube | Portfólio de edição',
-    meta: 'Projeto audiovisual • YouTube',
-    description: 'Projeto de edição para YouTube incluído na seleção de trabalhos do portfólio. Para evitar bloqueios de incorporação da plataforma, esta página exibe a thumbnail oficial do vídeo com acesso direto ao conteúdo original.',
+    title: 'Costura do Macaquinho Unisex | Portfólio de edição',
+    meta: 'Postado em 11/10/2024 • Projeto audiovisual • YouTube • 16:9',
+    description: 'Edição de vídeo para YouTube: Costura do Macaquinho Unisex, aula especial do Dia das Crianças. O vídeo pode ser aberto na plataforma original.',
     tags: ['YouTube', 'Edição de vídeo', 'Audiovisual'],
     link: 'https://www.youtube.com/watch?v=YpMTyFLAQr8',
     poster: 'assets/youtube.webp',
@@ -81,6 +81,9 @@ function initHome(){
       const matchesFilter=selectedFilter==='todos'||cats.includes(selectedFilter);
       const isVisible=matchesTab&&matchesFilter;
       card.hidden=!isVisible;if(isVisible){shown++;if(card.dataset.published==='true')works++}
+    });
+    document.querySelectorAll('.ratio-group').forEach(group=>{
+      group.hidden=!Array.from(group.querySelectorAll('.video-card')).some(card=>!card.hidden);
     });
     empty.hidden=shown!==0;counter.textContent=works===1?'1 trabalho':works+' trabalhos';
   }
