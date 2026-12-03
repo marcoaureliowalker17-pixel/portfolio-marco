@@ -77,3 +77,21 @@
 .video-grid .thumb-link:hover{border-color:#ab5262}
 .video-grid .coming-card .thumb-link img{filter:grayscale(.65) brightness(.7)}
 @media(max-width:600px){.video-grid .thumb-category{top:9px;left:9px;font-size:9px}.video-grid .thumb-signature{bottom:11px;left:9px}.video-grid .duration,.video-grid .soon-tag{right:9px;bottom:9px}}
+
+/* 03/12/2026 — miniaturas consistentes em todas as páginas */
+.video-grid .thumb-link,
+.watch-sidebar .side-video img{aspect-ratio:16/9;background:#19191b}
+.video-grid .thumb-link img,
+.watch-sidebar .side-video img{object-position:50% 50%;filter:saturate(.93) contrast(1.04)}
+.watch-sidebar .side-video{align-items:start}
+.watch-sidebar .side-video img{border:1px solid #3a3034;border-radius:9px;box-shadow:0 5px 15px #0004}
+.watch-sidebar .side-video:hover img{border-color:#ab5262}
+.video-card .card-details{min-height:79px}
+.video-grid .thumb-signature{max-width:calc(100% - 115px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:580px){.video-card .card-details{min-height:0}}
+
+/* Feedback de carregamento do vídeo em partes — sem falso botão de Play */
+.player-container.local .video-download-progress{width:100%;padding:11px 18px 0;background:#151515}
+.player-container.local .video-download-progress progress{display:block;width:100%;height:7px;accent-color:#f32643}
+.player-container.local .video-retry{margin:0 0 15px;padding:10px 16px;border:1px solid #904455;border-radius:8px;color:#fff;background:#6c2839;font-weight:700}
+.player-container.local .video-retry:hover{background:#893a50}
