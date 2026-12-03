@@ -24,6 +24,17 @@ const PROJECTS = {
     poster: 'assets/trio-criminoso.webp',
     player: 'local'
   },
+  pulvipar: {
+    title: 'REVIEW DE EVENTO - PULVIPAR PY - NOVEMBRO 2026',
+    meta: 'Review de evento • Novembro 2026 • 1min18s • 720 × 1280 (9:16)',
+    description: 'Vídeo vertical de review do evento Pulvipar PY realizado em novembro de 2026, com edição voltada para a apresentação audiovisual do evento e publicação em redes sociais.',
+    tags: ['Evento', 'Vídeo empresarial', 'Review', 'Redes sociais', 'Paraguai'],
+    link: 'videos/review-pulvipar-py-novembro-2026.mp4',
+    poster: 'assets/pulvipar-py-review.svg',
+    player: 'local',
+    aspect: 'portrait',
+    downloadName: 'REVIEW DE EVENTO - PULVIPAR PY - NOVEMBRO 2026.mp4'
+  },
   youtube: {
     title: 'Projeto para YouTube | Portfólio de edição',
     meta: 'Projeto audiovisual • YouTube',
@@ -86,16 +97,21 @@ function initWatch(){
   const area=document.getElementById('player-container');area.textContent='';
   if(item.player==='local'){
     area.classList.add('local');
+    if(item.aspect==='portrait')area.classList.add('portrait');
     const player=document.createElement('video');
     player.controls=true;player.preload='metadata';player.playsInline=true;
     player.poster=item.poster;player.setAttribute('aria-label',item.title);
     const source=document.createElement('source');source.src=item.link;source.type='video/mp4';
     player.appendChild(source);area.appendChild(player);
     link.textContent='Baixar vídeo em MP4 ↓';link.removeAttribute('target');
-    link.setAttribute('download','AQUELE TRIO CRIMINOSO - Piople e Cafeína.mp4');
+    link.setAttribute('download',item.downloadName||'AQUELE TRIO CRIMINOSO - Piople e Cafeína.mp4');
     const note=document.createElement('p');note.className='player-fallback';
     note.textContent='Reprodução diretamente do arquivo do portfólio. Se preferir, use o botão para baixar o MP4.';
     area.appendChild(note);
+    player.addEventListener('error',()=>{
+      note.textContent='O vídeo ainda não está disponível neste site. A publicação do arquivo está pendente.';
+      link.hidden=true;
+    });
   }else if(item.player==='external'){
     area.classList.add('external');
     const cover=document.createElement('a');
