@@ -30,7 +30,7 @@ const PROJECTS = {
     description: 'Vídeo vertical de review do evento Pulvipar PY realizado em novembro de 2026, com edição voltada para a apresentação audiovisual do evento e publicação em redes sociais.',
     tags: ['Evento', 'Vídeo empresarial', 'Review', 'Redes sociais', 'Paraguai'],
     link: '', // O arquivo é reconstruído a partir das 17 partes publicadas.
-    poster: 'assets/pulvipar-frame-selected.jpg',
+    poster: 'assets/pulvipar-thumbnail-enviada.webp',
     player: 'chunked',
     parts: 17,
     expectedBytes: 19507873,

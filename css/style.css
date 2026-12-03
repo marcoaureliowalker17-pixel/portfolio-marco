@@ -131,3 +131,7 @@
 /* Revenda de Crédito: manter o enquadramento real do frame vertical no centro */
 .video-card[data-project="revenda"] .thumb-link img{object-fit:cover;object-position:50% 50%!important}
 .watch-sidebar .side-video[href*="projeto=revenda"] img{object-position:50% 50%;background:#171717}
+
+/* Thumbnail Pulvipar: enquadrar integralmente a foto vertical fornecida pelo autor */
+.video-grid--vertical a[href*="projeto=pulvipar"] img{object-fit:contain!important;object-position:center center!important;background:#141414}
+.watch-sidebar a[href*="projeto=pulvipar"] img{object-position:center center!important}
