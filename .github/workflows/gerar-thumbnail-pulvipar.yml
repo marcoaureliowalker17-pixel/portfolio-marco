@@ -1,0 +1,48 @@
+name: Gerar thumbnail Pulvipar com frame real
+on:
+  push:
+    paths:
+      - '.github/workflows/gerar-thumbnail-pulvipar.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gerar-thumbnail:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar arquivos do repositório
+        uses: actions/checkout@v4
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependências
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Extrair frame real do review e compor thumbnail
+        run: python scripts/generate_pulvipar_thumbnail.py
+      - name: Usar thumbnail extraída no portfólio
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          replacements = {
+              'index.html': [('assets/pulvipar-py-review.svg','assets/pulvipar-frame-thumb.webp')],
+              'assistir.html': [('assets/pulvipar-py-review.svg','assets/pulvipar-frame-thumb.webp')],
+              'js/site.js': [('assets/pulvipar-py-review.svg','assets/pulvipar-frame-thumb.webp')],
+          }
+          for name, pairs in replacements.items():
+              p=Path(name)
+              s=p.read_text(encoding='utf-8')
+              for old, new in pairs:
+                  if old not in s and new not in s: raise RuntimeError(f'{old} não encontrado em {name}')
+                  s=s.replace(old,new)
+              p.write_text(s,encoding='utf-8')
+          PY
+      - name: Publicar imagem no GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/pulvipar-frame-thumb.webp assets/pulvipar-frame-selected.jpg index.html assistir.html js/site.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Usa frame real do vídeo Pulvipar como thumbnail"
+            git push origin HEAD:main
+          fi
