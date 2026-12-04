@@ -51,7 +51,7 @@
 /* Terceiro certificado: masterclass sobre narrativa sonora */
 .credential-media--audio{background:radial-gradient(circle at 48% 43%,#6a2b4c 0%,#341b31 44%,#130f1d 100%)}
 .credential-media--audio .credential-media-symbol svg{color:#ffd5e6}
-@media(min-width:1100px){.credentials-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.credentials-grid .credential-content{padding:22px}.credentials-grid .credential-course-title{font-size:clamp(19px,1.6vw,23px)}.credentials-grid .credential-media{min-height:184px}}
+@media(min-width:1100px){.credentials-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.credentials-grid .credential-content{padding:22px}.credentials-grid .credential-course-title{font-size:clamp(19px,1.6vw,23px)}.credentials-grid .credential-media{min-height:184px}}
 
 /* Link de navegação para o terceiro certificado */
 .certification-jump{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:10px 15px;border:1px solid #6f3948;border-radius:999px;color:#ffe9ee;background:#301a23;font-size:12px;font-weight:750;text-decoration:none;transition:background .2s,border-color .2s}
@@ -165,3 +165,9 @@
 .video-grid--vertical .thumb-link img{object-position:50% 50%}
 .watch-sidebar .side-video[href*="projeto=revenda"] img,.watch-sidebar .side-video[href*="projeto=pulvipar"] img{object-fit:contain;object-position:center;background:#141414}
 @media(max-width:600px){.video-grid--vertical .video-card .card-copy{gap:4px}}
+
+/* Quarto certificado: Edição & Negócios — paleta inspirada no certificado oficial */
+.credential-media--business{background:radial-gradient(circle at 55% 40%,#16483f 0%,#163631 35%,#121722 78%,#111018 100%)}
+.credential-media--business .credential-media-symbol svg{color:#7ce2ca}
+.credential-media--business .credential-media-top{color:#b5eee0}
+#certificado-negocios{scroll-margin-top:90px}
